@@ -45,12 +45,12 @@ def render_acto(acto_num, parrafos, tiempos_acto):
 
     duracion_total = sum(t["duracion_segundos"] for t in tiempos_acto)
 
-    # Render frames via Playwright, pipe raw video to ffmpeg
+    # Render frames via Playwright, pipe PNG images to ffmpeg
     ffmpeg_proc = subprocess.Popen(
-        ["ffmpeg", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s",
-         f"{WIDTH}x{HEIGHT}", "-r", str(FPS), "-i", "pipe:0",
-         "-i", audio_path, "-c:v", "libx264", "-preset", "fast", "-crf", "18",
-         "-c:a", "aac", "-shortest", video_path],
+        ["ffmpeg", "-y", "-f", "image2pipe", "-vcodec", "png", "-r", str(FPS),
+         "-i", "-", "-i", audio_path, "-c:v", "libx264", "-preset", "fast",
+         "-crf", "18", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest",
+         video_path],
         stdin=subprocess.PIPE,
     )
 
@@ -58,40 +58,36 @@ def render_acto(acto_num, parrafos, tiempos_acto):
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT})
         page.goto(f"file:///{HTML_PATH.replace(os.sep, '/')}")
-        page.wait_for_timeout(500)
+        # Verify irATiempo exists before starting
+        page.wait_for_function("typeof window.irATiempo === 'function'", timeout=5000)
 
         frame_interval = 1.0 / FPS
         elapsed = 0.0
-        # advance through paragraphs
         cursor_tiempo = 0.0
         idx_parrafo = 0
-        parrafo_actual = tiempos_acto[0] if tiempos_acto else None
+        idx_ultimo = -1
 
         while elapsed < duracion_total:
-            # determine current paragraph
             while idx_parrafo < len(tiempos_acto) and elapsed >= cursor_tiempo + tiempos_acto[idx_parrafo]["duracion_segundos"]:
                 cursor_tiempo += tiempos_acto[idx_parrafo]["duracion_segundos"]
                 idx_parrafo += 1
             if idx_parrafo < len(tiempos_acto):
-                parrafo_actual = tiempos_acto[idx_parrafo]
                 parrafo_guion = parrafos[idx_parrafo]
-                seg_en_parrafo = elapsed - cursor_tiempo
+                # irATiempo every frame (progress bar); GSAP tweens only on change
                 page.evaluate(
-                    "window.irATiempo(%d, %f)" % (acto_num, seg_en_parrafo)
+                    "window.irATiempo(%d, %f)" % (acto_num, elapsed - cursor_tiempo)
                 )
-                page.evaluate("window.escena(%r)" % parrafo_guion["escena"])
-                page.evaluate(
-                    "window.lowerThird(%r, %r)" % (parrafo_guion["titulo_pantalla"], parrafo_guion["dato_clave"])
-                )
-                page.evaluate("window.subs(%r)" % parrafo_guion["texto"][:120])
+                if idx_parrafo != idx_ultimo:
+                    # only apply visual content on paragraph change (avoid restarting tweens)
+                    page.evaluate("window.escena(%r)" % parrafo_guion["escena"])
+                    page.evaluate(
+                        "window.lowerThird(%r, %r)" % (parrafo_guion["titulo_pantalla"], parrafo_guion["dato_clave"])
+                    )
+                    page.evaluate("window.subs(%r)" % parrafo_guion["texto"][:120])
+                    idx_ultimo = idx_parrafo
 
-            screenshot = page.screenshot(type="png")
-            # convert png bytes to raw rgba via ffmpeg? Use playwright's screenshot raw instead
-            # Playwright screenshot returns PNG; decode with PIL
-            from PIL import Image
-            import io
-            img = Image.open(io.BytesIO(screenshot)).convert("RGBA")
-            ffmpeg_proc.stdin.write(img.tobytes())
+            png_bytes = page.screenshot(type="png")
+            ffmpeg_proc.stdin.write(png_bytes)
 
             elapsed += frame_interval
             page.wait_for_timeout(int(frame_interval * 1000))
