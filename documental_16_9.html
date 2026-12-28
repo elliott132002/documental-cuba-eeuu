@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Estados Unidos va a intervenir en Cuba? Análisis geopolítico 2026</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1920px; height:1080px; overflow:hidden; background:#0a0e1a; color:#e8eaf0; font-family:'Helvetica Neue',Arial,sans-serif; }
+  #stage { position:relative; width:1920px; height:1080px; overflow:hidden; background:radial-gradient(ellipse at center,#12182b 0%,#060810 100%); }
+
+  /* Top progress bar */
+  #progress { position:absolute; top:0; left:0; width:100%; height:8px; background:rgba(255,255,255,0.08); z-index:50; }
+  #progress-fill { height:100%; width:0%; background:linear-gradient(90deg,#ff3b3b,#ff8a3b); box-shadow:0 0 12px #ff3b3b; transition:width .3s linear; }
+  #actos { position:absolute; top:12px; left:24px; right:24px; display:flex; gap:14px; z-index:50; }
+  .acto-pill { flex:1; padding:6px 10px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:6px; font-size:14px; color:#9aa3b8; text-transform:uppercase; letter-spacing:1px; transition:all .3s; }
+  .acto-pill.active { background:rgba(255,59,59,0.18); border-color:#ff3b3b; color:#fff; }
+  .acto-pill.done { color:#6ee7b7; }
+
+  /* Map */
+  #map-wrap { position:absolute; left:40px; top:90px; width:1100px; height:760px; border:1px solid rgba(255,255,255,0.1); border-radius:12px; overflow:hidden; background:#0c1224; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+  #map { width:100%; height:100%; }
+  .land { fill:#1e2a4a; stroke:#3a4a7a; stroke-width:1.2; }
+  .sea { fill:#0a1020; }
+  .route { fill:none; stroke:#ff3b3b; stroke-width:3; stroke-dasharray:12 8; opacity:0; }
+  .route.active { opacity:1; animation:dash 2s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset:-40; } }
+  .marker { fill:#ff3b3b; stroke:#fff; stroke-width:2; }
+  .marker-label { fill:#e8eaf0; font-size:16px; font-weight:600; }
+
+  /* Chart panel */
+  #chart-wrap { position:absolute; right:40px; top:90px; width:700px; height:420px; border:1px solid rgba(255,255,255,0.1); border-radius:12px; background:#0c1224; padding:24px; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+  #chart-title { font-size:22px; font-weight:700; color:#ff8a3b; margin-bottom:16px; letter-spacing:1px; text-transform:uppercase; }
+  .bar-row { display:flex; align-items:center; margin:14px 0; }
+  .bar-label { width:200px; font-size:16px; color:#b8c0d6; }
+  .bar-track { flex:1; height:28px; background:rgba(255,255,255,0.06); border-radius:6px; overflow:hidden; }
+  .bar-fill { height:100%; width:0%; background:linear-gradient(90deg,#3b82f6,#60a5fa); border-radius:6px; transition:width 1.2s ease; }
+  .bar-fill.red { background:linear-gradient(90deg,#ff3b3b,#ff8a3b); }
+  .bar-val { width:70px; text-align:right; font-size:16px; color:#fff; font-weight:600; }
+
+  /* Analysis card */
+  #card-wrap { position:absolute; right:40px; top:530px; width:700px; height:320px; border:1px solid rgba(255,255,255,0.1); border-radius:12px; background:#0c1224; padding:24px; box-shadow:0 20px 60px rgba(0,0,0,0.5); display:none; }
+  #card-title { font-size:20px; font-weight:700; color:#6ee7b7; margin-bottom:12px; text-transform:uppercase; letter-spacing:1px; }
+  #card-body { font-size:18px; line-height:1.5; color:#cdd3e0; }
+
+  /* Lower third */
+  #lower-third { position:absolute; left:60px; bottom:120px; width:1100px; opacity:0; transform:translateY(40px); z-index:40; }
+  #lower-title { font-size:46px; font-weight:800; color:#fff; text-shadow:0 4px 20px rgba(0,0,0,0.8); line-height:1.1; }
+  #lower-key { margin-top:10px; font-size:24px; color:#ff8a3b; font-weight:600; text-shadow:0 2px 10px rgba(0,0,0,0.8); }
+
+  /* Subtitles */
+  #subs { position:absolute; bottom:30px; left:50%; transform:translateX(-50%); width:1600px; text-align:center; font-size:30px; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,0.9); z-index:60; opacity:0; transition:opacity .2s; }
+  #subs.show { opacity:1; }
+
+  /* Title overlay */
+  #title-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(6,8,16,0.85); z-index:70; opacity:0; pointer-events:none; }
+  #title-overlay h1 { font-size:72px; font-weight:900; color:#fff; text-align:center; max-width:1600px; line-height:1.1; text-shadow:0 0 40px #ff3b3b; }
+  #title-overlay.show { opacity:1; }
+
+  /* Scene indicators */
+  .scene { display:none; }
+  .scene.active { display:block; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+<div id="stage">
+  <div id="progress"><div id="progress-fill"></div></div>
+  <div id="actos">
+    <div class="acto-pill" data-acto="1">Acto 1 · Tensión</div>
+    <div class="acto-pill" data-acto="2">Acto 2 · Economía</div>
+    <div class="acto-pill" data-acto="3">Acto 3 · Escenarios</div>
+    <div class="acto-pill" data-acto="4">Acto 4 · La Habana</div>
+    <div class="acto-pill" data-acto="5">Acto 5 · Conclusión</div>
+  </div>
+
+  <div id="map-wrap">
+    <svg id="map" viewBox="0 0 1100 760" xmlns="http://www.w3.org/2000/svg">
+      <rect class="sea" width="1100" height="760"/>
+      <!-- Florida -->
+      <path class="land" d="M520,80 L620,60 L720,90 L760,160 L740,260 L700,320 L640,340 L580,300 L540,240 L500,180 Z"/>
+      <!-- Cuba -->
+      <path class="land" d="M280,420 L420,400 L560,410 L700,430 L760,470 L720,520 L580,540 L420,530 L300,500 Z"/>
+      <!-- markers -->
+      <circle class="marker" cx="620" cy="120" r="8"/><text class="marker-label" x="632" y="126">Homestead</text>
+      <circle class="marker" cx="690" cy="260" r="8"/><text class="marker-label" x="702" y="266">Key West</text>
+      <circle class="marker" cx="720" cy="450" r="8"/><text class="marker-label" x="732" y="456">Guantánamo</text>
+      <circle class="marker" cx="420" cy="470" r="8"/><text class="marker-label" x="432" y="476">La Habana</text>
+      <!-- routes -->
+      <path id="route1" class="route" d="M620,120 Q600,260 690,260"/>
+      <path id="route2" class="route" d="M690,260 Q700,360 720,450"/>
+      <path id="route3" class="route" d="M420,470 Q560,440 720,450"/>
+    </svg>
+  </div>
+
+  <div id="chart-wrap">
+    <div id="chart-title">Indicadores clave</div>
+    <div id="chart-body"></div>
+  </div>
+
+  <div id="card-wrap">
+    <div id="card-title">Análisis</div>
+    <div id="card-body"></div>
+  </div>
+
+  <div id="lower-third">
+    <div id="lower-title"></div>
+    <div id="lower-key"></div>
+  </div>
+
+  <div id="subs"></div>
+
+  <div id="title-overlay"><h1 id="title-text"></h1></div>
+</div>
+
+<script>
+const ACTOS = 5;
+let currentActo = 1;
+let currentScene = 'mapa_caribe';
+
+const charts = {
+  energia: [
+    {label:'Capacidad termoeléctrica', val:48, red:true},
+    {label:'Hogares con apagones', val:82, red:true},
+    {label:'Turismo vs año anterior', val:70, red:false},
+  ],
+  escenarios: [
+    {label:'Diplomacia condicionada', val:35, red:false},
+    {label:'Presión económica', val:55, red:false},
+    {label:'Operaciones limitadas', val:20, red:false},
+    {label:'Intervención militar', val:8, red:true},
+  ],
+  migracion: [
+    {label:'Favor diálogo', val:62, red:false},
+    {label:'Favor medidas firmes', val:38, red:false},
+  ]
+};
+
+function setChart(name){
+  const body = document.getElementById('chart-body');
+  body.innerHTML = '';
+  const data = charts[name] || charts.energia;
+  data.forEach(d=>{
+    const row = document.createElement('div');
+    row.className='bar-row';
+    row.innerHTML = `<div class="bar-label">${d.label}</div><div class="bar-track"><div class="bar-fill ${d.red?'red':''}" style="width:0%"></div></div><div class="bar-val">${d.val}%</div>`;
+    body.appendChild(row);
+    requestAnimationFrame(()=>{ row.querySelector('.bar-fill').style.width = d.val+'%'; });
+  });
+}
+
+function setScene(escena){
+  currentScene = escena;
+  const map = document.getElementById('map-wrap');
+  const chart = document.getElementById('chart-wrap');
+  const card = document.getElementById('card-wrap');
+  // reset
+  map.style.display='block'; chart.style.display='block'; card.style.display='none';
+  document.querySelectorAll('.route').forEach(r=>r.classList.remove('active'));
+  if(escena==='mapa_caribe'){
+    document.querySelectorAll('.route').forEach(r=>r.classList.add('active'));
+  } else if(escena==='grafico_energia'){
+    setChart('energia');
+  } else if(escena==='tarjeta_analisis'){
+    chart.style.display='none'; card.style.display='block';
+  } else if(escena==='linea_tiempo'){
+    setChart('escenarios');
+  }
+}
+
+function showLowerThird(titulo, dato){
+  const lt = document.getElementById('lower-third');
+  document.getElementById('lower-title').textContent = titulo;
+  document.getElementById('lower-key').textContent = dato;
+  gsap.fromTo(lt, {opacity:0, y:40}, {opacity:1, y:0, duration:0.6, ease:'power2.out'});
+}
+
+function showSubs(text){
+  const s = document.getElementById('subs');
+  s.textContent = text;
+  s.classList.add('show');
+}
+
+function hideSubs(){ document.getElementById('subs').classList.remove('show'); }
+
+function showTitle(text){
+  const o = document.getElementById('title-overlay');
+  document.getElementById('title-text').textContent = text;
+  gsap.fromTo(o, {opacity:0}, {opacity:1, duration:0.8});
+  return o;
+}
+function hideTitle(){ gsap.to('#title-overlay', {opacity:0, duration:0.6}); }
+
+// Main control API
+window.irATiempo = function(actoIndex, segundos){
+  currentActo = actoIndex;
+  // update pills
+  document.querySelectorAll('.acto-pill').forEach(p=>{
+    const a = parseInt(p.dataset.acto);
+    p.classList.remove('active');
+    if(a===actoIndex) p.classList.add('active');
+    if(a<actoIndex) p.classList.add('done');
+  });
+  // progress
+  const pct = ((actoIndex-1)/ACTOS)*100 + (segundos/120)*(100/ACTOS);
+  document.getElementById('progress-fill').style.width = Math.min(100,pct)+'%';
+};
+
+// Expose helpers for render driver
+window.escena = setScene;
+window.lowerThird = showLowerThird;
+window.subs = showSubs;
+window.hideSubs = hideSubs;
+window.titleCard = showTitle;
+window.hideTitle = hideTitle;
+window.setChart = setChart;
+</script>
+</body>
+</html>

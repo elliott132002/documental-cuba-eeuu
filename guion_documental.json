@@ -1,0 +1,149 @@
+{
+  "titulo": "¿Estados Unidos va a intervenir en Cuba? Análisis geopolítico 2026",
+  "formato": "1920x1080 30fps",
+  "idioma": "es-MX",
+  "duracion_aproximada": "10 minutos",
+  "palabras_aproximadas": 1500,
+  "actos": [
+    {
+      "acto": 1,
+      "titulo": "Tensión actual en diciembre de 2026",
+      "duracion_aproximada": "2 minutos",
+      "parrafos": [
+        {
+          "id": "A1-P1",
+          "texto": "Diciembre de dos mil veintiséis. El Caribe se convierte, una vez más, en el escenario de una de las tensiones más delicadas entre Estados Unidos y Cuba en las últimas décadas. En las últimas semanas, el Comando Sur de Estados Unidos ha intensificado sus movimientos operativos en el sur de Florida. Actividad aérea inusual se ha detectado en bases militares de Homestead y Key West, mientras que buques de la Guardia Costera y la Armada han incrementado sus patrullas en aguas del estrecho de la Florida. La administración en Washington sostiene que estas medidas responden a operaciones de control de migración y narcotráfico. Sin embargo, analistas regionales señalan que el despliegue supera con creces los parámetros habituales para ese tipo de misiones.",
+          "titulo_pantalla": "Diciembre 2026: Tensión en el Caribe",
+          "dato_clave": "Comando Sur incrementa patrullas en el estrecho de la Florida",
+          "escena": "mapa_caribe"
+        },
+        {
+          "id": "A1-P2",
+          "texto": "En paralelo, la base naval de Guantánamo ha experimentado una actividad logística notable. Imágenes satelitales muestran la llegada de aeronaves de transporte y el movimiento de unidades de apoyo en el perímetro de la instalación. El gobierno cubano ha denunciado públicamente lo que describe como una escalada militar encubierta. El canciller cubano declaró ante la Asamblea General de las Naciones Unidas que su país no aceptará ninguna forma de intimidación ni agresión. Washington, por su parte, ha reiterado que no tiene planes de intervención militar, aunque añadió que todas las opciones permanecen sobre la mesa como política de estado.",
+          "titulo_pantalla": "Guantánamo: Actividad logística intensificada",
+          "dato_clave": "Cuba denuncia escalada militar ante la ONU",
+          "escena": "mapa_caribe"
+        },
+        {
+          "id": "A1-P3",
+          "texto": "La comunidad internacional observa con cautela. Países del Caribe han pedido moderación y diálogo. Mientras tanto, la opinión pública en Estados Unidos se divide entre quienes apoyan una postura firme y quienes temen un nuevo conflicto en la región. Lo cierto es que, a finales de dos mil veintiséis, la distancia entre la retórica y la acción se ha acortado de manera preocupante. El tablero geopolítico caribeño está en movimiento, y cada pieza parece estar posicionándose para un desenlace que aún no está escrito.",
+          "titulo_pantalla": "La comunidad internacional pide moderación",
+          "dato_clave": "Opinión pública estadounidense dividida",
+          "escena": "tarjeta_analisis"
+        }
+      ]
+    },
+    {
+      "acto": 2,
+      "titulo": "Impacto económico y energético de 2026",
+      "duracion_aproximada": "2 minutos",
+      "parrafos": [
+        {
+          "id": "A2-P1",
+          "texto": "El contexto económico es fundamental para entender la presión actual. Durante dos mil veintiséis, Cuba ha enfrentado una crisis energética sin precedentes. El corte del suministro petrolero regional, provocado por sanciones secundarias y la disminución de envíos desde Venezuela y México, ha dejado a la isla con déficits críticos de combustible. Las plantas termoeléctricas operan por debajo del cincuenta por ciento de su capacidad. Los apagones se han vuelto cotidianos, afectando a más del ochenta por ciento de los hogares cubanos en algún momento del día.",
+          "titulo_pantalla": "Crisis energética en Cuba 2026",
+          "dato_clave": "Termoeléctricas operan bajo el 50% de capacidad",
+          "escena": "grafico_energia"
+        },
+        {
+          "id": "A2-P2",
+          "texto": "La economía cubana, ya debilitada por años de estancamiento, ha sufrido un deterioro adicional. El turismo, principal fuente de divisas, ha disminuido un treinta por ciento respecto al año anterior. El sector agrícola no logra satisfacer la demanda interna de alimentos, y la inflación ha erosionado el poder adquisitivo de la población. El gobierno ha implementado medidas de ahorro energético y racionamiento, pero la situación sigue siendo crítica. Expertos estiman que sin un restablecimiento del suministro energético, la economía cubana podría contraerse entre un cinco y un siete por ciento en dos mil veintisiete.",
+          "titulo_pantalla": "Deterioro económico y turístico",
+          "dato_clave": "Turismo disminuye un 30% respecto al año anterior",
+          "escena": "grafico_energia"
+        },
+        {
+          "id": "A2-P3",
+          "texto": "Para Washington, esta vulnerabilidad energética representa una ventana de oportunidad estratégica. La administración estadounidense ha vinculado el alivio de sanciones al cumplimiento de condiciones políticas y económicas. Cuba, por su parte, busca alternativas en Rusia y China, aunque ambas potencias enfrentan sus propias limitaciones logísticas. El resultado es un escenario de dependencia creciente y opciones cada vez más reducidas para La Habana. La presión económica, más que la militar, parece ser el instrumento predominante en este momento.",
+          "titulo_pantalla": "Presión económica como instrumento estratégico",
+          "dato_clave": "Cuba busca alternativas en Rusia y China",
+          "escena": "tarjeta_analisis"
+        }
+      ]
+    },
+    {
+      "acto": 3,
+      "titulo": "Escenarios posibles y debate en Washington",
+      "duracion_aproximada": "2 minutos",
+      "parrafos": [
+        {
+          "id": "A3-P1",
+          "texto": "Dentro de la administración estadounidense y el Congreso, el debate sobre Cuba se ha intensificado. Existen al menos cuatro escenarios que se discuten en círculos de política exterior. El primero es la diplomacia condicionada, que implicaría negociaciones directas con La Habana a cambio de reformas políticas y económicas. El segundo es la presión económica sostenida, mediante el endurecimiento de sanciones y el bloqueo de fuentes de financiamiento externo. El tercero contempla operaciones limitadas, como intercepciones navales o acciones encubiertas para interrumpir flujos de recursos. Y el cuarto, el más extremo, sería una intervención militar directa, una opción que, aunque remota, ha ganado espacio en el discurso de algunos sectores.",
+          "titulo_pantalla": "Cuatro escenarios en debate",
+          "dato_clave": "Diplomacia, presión, operaciones limitadas o intervención",
+          "escena": "tarjeta_analisis"
+        },
+        {
+          "id": "A3-P2",
+          "texto": "El Pentágono ha presentado opciones de contingencia que van desde el aumento de la presencia naval hasta el despliegue de fuerzas especiales en caso de una crisis humanitaria. Sin embargo, fuentes del Departamento de Defensa señalan que una intervención a gran escala se considera poco probable debido a los costos políticos, logísticos y de legitimidad internacional. El Congreso está dividido. Algunos legisladores republicanos y demócratas de Florida han pedido una postura más agresiva, mientras que otros advierten sobre los riesgos de un conflicto prolongado en el Caribe.",
+          "titulo_pantalla": "Pentágono: Opciones de contingencia",
+          "dato_clave": "Intervención a gran escala considerada poco probable",
+          "escena": "linea_tiempo"
+        },
+        {
+          "id": "A3-P3",
+          "texto": "La opinión pública también juega un papel. Encuestas recientes muestran que una mayoría de estadounidenses favorece el diálogo sobre la confrontación, aunque un porcentaje significativo apoya medidas más firmes si se percibe una amenaza a la seguridad nacional. El factor migratorio es clave. Un colapso económico en Cuba podría desencadenar una nueva ola migratoria hacia Estados Unidos, algo que la administración desea evitar a toda costa. Este cálculo político influye directamente en la estrategia que se adoptará en los próximos meses.",
+          "titulo_pantalla": "Factor migratorio y opinión pública",
+          "dato_clave": "Mayoría favorece el diálogo sobre la confrontación",
+          "escena": "tarjeta_analisis"
+        }
+      ]
+    },
+    {
+      "acto": 4,
+      "titulo": "La postura de La Habana y la reacción internacional",
+      "duracion_aproximada": "2 minutos",
+      "parrafos": [
+        {
+          "id": "A4-P1",
+          "texto": "La Habana no ha permanecido pasiva. El gobierno cubano ha reforzado su aparato de seguridad y defensa. Se han realizado ejercicios militares en varias provincias, y se ha incrementado la preparación de las milicias territoriales. El mensaje es claro: Cuba está dispuesta a resistir cualquier forma de agresión. El presidente cubano ha declarado que la soberanía de la isla no es negociable y que el país está preparado para defenderse, aunque ha dejado la puerta abierta al diálogo si se respeta la autodeterminación.",
+          "titulo_pantalla": "La Habana refuerza su defensa",
+          "dato_clave": "Ejercicios militares en varias provincias",
+          "escena": "mapa_caribe"
+        },
+        {
+          "id": "A4-P2",
+          "texto": "En el plano internacional, Rusia y China han expresado su apoyo a Cuba. Moscú ha advertido que cualquier intervención militar estadounidense en la isla tendría consecuencias graves para la estabilidad regional. Se han reportado envíos de asesoría técnica y equipos de comunicación desde Rusia, aunque no se ha confirmado apoyo militar directo. China, por su parte, ha ofrecido créditos para proyectos de infraestructura energética y ha criticado las sanciones estadounidenses como unilaterales e ilegítimas.",
+          "titulo_pantalla": "Rusia y China respaldan a Cuba",
+          "dato_clave": "Moscú advierte consecuencias graves",
+          "escena": "mapa_caribe"
+        },
+        {
+          "id": "A4-P3",
+          "texto": "Los países vecinos también han reaccionado. México ha llamado a la calma y ha ofrecido su mediación. Colombia y Brasil han expresado preocupación por la estabilidad regional. La Comunidad de Estados Latinoamericanos y Caribeños ha emitido una declaración conjunta instando al diálogo y rechazando cualquier forma de intervención. Sin embargo, la división política en la región limita su capacidad de influir en el desenlace. La Organización de Estados Americanos se mantiene expectante, mientras que la Unión Europea ha pedido que se respete el derecho internacional.",
+          "titulo_pantalla": "Reacción de países vecinos",
+          "dato_clave": "CELAC pide diálogo y rechaza intervención",
+          "escena": "tarjeta_analisis"
+        }
+      ]
+    },
+    {
+      "acto": 5,
+      "titulo": "Conclusión y factores clave para 2027",
+      "duracion_aproximada": "2 minutos",
+      "parrafos": [
+        {
+          "id": "A5-P1",
+          "texto": "A medida que dos mil veintiséis llega a su fin, la pregunta central permanece abierta. ¿Estados Unidos va a intervenir en Cuba? La respuesta, según la mayoría de los analistas, es que una intervención militar directa sigue siendo improbable, pero no imposible. Los factores que determinarán el rumbo en dos mil veintisiete son múltiples. Primero, la evolución de la crisis energética cubana y su capacidad de resistir la presión económica. Segundo, la voluntad política de Washington de apostar por la diplomacia o por la confrontación. Tercero, el papel que jugarán Rusia y China como actores de apoyo a La Habana.",
+          "titulo_pantalla": "¿Intervención o diplomacia?",
+          "dato_clave": "Intervención directa improbable pero no imposible",
+          "escena": "linea_tiempo"
+        },
+        {
+          "id": "A5-P2",
+          "texto": "Cuarto, la estabilidad interna en Cuba. Un colapso económico podría generar movimientos sociales que alteren el panorama político. Quinto, el factor migratorio y su impacto en la política estadounidense. Y sexto, la capacidad de la comunidad internacional para mediar y evitar una escalada. Estos seis factores conforman el tablero sobre el que se jugará el futuro de la relación entre ambos países. Cada uno de ellos es una variable que puede inclinar la balanza hacia la cooperación o hacia el conflicto.",
+          "titulo_pantalla": "Seis factores clave para 2027",
+          "dato_clave": "Estabilidad interna y factor migratorio",
+          "escena": "tarjeta_analisis"
+        },
+        {
+          "id": "A5-P3",
+          "texto": "Lo que está claro es que el estatus quo se ha vuelto insostenible. La crisis energética, la presión económica y la tensión militar han creado un punto de inflexión. Ya sea a través de la negociación o de la confrontación, dos mil veintisiete será un año decisivo para Cuba y para la región caribeña. La historia nos enseña que las crisis también son oportunidades. La pregunta es si los actores involucrados estarán dispuestos a aprovecharlas. Este documental termina aquí, pero la historia continúa. Gracias por acompañarnos.",
+          "titulo_pantalla": "2027: Año decisivo",
+          "dato_clave": "El estatus quo se ha vuelto insostenible",
+          "escena": "linea_tiempo"
+        }
+      ]
+    }
+  ]
+}
